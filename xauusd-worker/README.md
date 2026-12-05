@@ -1,17 +1,9 @@
-# XAU/USD A+ Telegram дохио
+# XAU/USD A+ — TradingView → Telegram
 
-Cloudflare Worker нь UTC цагаар Даваа–Баасан гарагт 15 минут тутам, M15 хаалтаас хоёр минутын дараа ажиллана. Twelve Data-ийн XAU/USD M15, M30, H1, H4 лааг татаж, хаагдсан өгөгдлөөр стратегийг шалгана. BUY/SELL, лавлах үнэ, SL, TP-г Telegram-д илгээнэ. Лавлах үнэ нь M15 хаалт.
+1. Cloudflare → Worker Settings → Runtime variables and secrets хэсэгт `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TRADINGVIEW_WEBHOOK_KEY` нэм. Webhook key нь 32–128 тэмдэгттэй санамсаргүй утга байх бөгөөд A–Z, a–z, 0–9, _ болон - тэмдэгт ашиглана. Telegram token-оос тусдаа утга хэрэглэ.
+2. Worker-ийн Overview дээрээс HTTPS `workers.dev` хаягийг хуул. Хэрэв аккаунтын workers.dev дэд домэйн тохируулаагүй бол эхлээд Cloudflare дээр тохируулна.
+3. TradingView-ийн 15m XAU/USD график дээр Pine Editor нээгээд `tradingview.pine` кодыг хуул. Save → Add to chart.
+4. Alert үүсгэхдээ “XAU/USD A+ Telegram” → “Any alert() function call” сонго. Notifications → Webhook URL хэсэгт `https://<worker-host>/tradingview/<TRADINGVIEW_WEBHOOK_KEY>` оруул. TradingView-д 2FA болон webhook дэмждэг багц хэрэгтэй. Бүтэн webhook URL-г нууцална.
+5. Дохио ирэхэд Cloudflare Worker Telegram-д мэдэгдэл хүргэнэ. Дохио хүрээгүй бол TradingView-ийн alert log болон Cloudflare Worker logs шалгана. HTTP 202 нь Worker хүсэлтийг хүлээн авсныг илэрхийлнэ.
 
-## Cloudflare дээр холбох
-
-1. Энэ салбарыг нэгтгэсний дараа Cloudflare → Workers & Pages → Create → Workers → GitHub. `taigyn-tuuh` репозиторийг сонгоод тусдаа Worker үүсгэнэ.
-2. Root directory-г `xauusd-worker`, Deploy command-г `npx wrangler deploy` болго. Эсвэл энэ хавтсаас `npx wrangler deploy` ажиллуул.
-3. Worker → Settings → Variables and Secrets хэсэгт `TWELVE_DATA_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` утгуудыг Secret хэлбэрээр хадгал.
-4. @BotFather-аар арилжааны тусдаа бот үүсгээд мэдэгдэл авах Telegram чатаасаа Start дар. Chat ID-г тус ботын Bot API getUpdates хариуны message.chat.id хэсгээс авна. Токеныг GitHub болон чатад нийтлэхгүй.
-5. Twelve Data-ийн эрхээр XAU/USD-ийн дөрвөн интервалын өгөгдөл авч болдгийг шалга. Тохиргоо бүрэн болсны дараа Cloudflare Workers Logs-оор cron ажиллаж буй эсэхийг хяна.
-
-## Дохионы дүрэм
-
-H4 EMA 20/50 → H1 таталт → M30 range, sweep, BOS, retest → M15 баталгаажуулалт. SL нь sweep-ийн туйлын цаана 0.20 ATR, TP нь лавлах үнээс 2R. Durable Object нь амжилттай хүргэсэн M15 дохиог тэмдэглэнэ.
-
-Энэ хувилбар Telegram дохио илгээнэ. Ханшийн өгөгдлийн нийлүүлэгч брокероос өөр тул лааны хаалт, үнэ, дохио зөрж болно. Ажлын өдөрт дөрвөн API хүсэлт × 96 cron ажиллана. XAU/USD эрх, кредитийн хязгаар болон шинэчлэгдэх давтамжийг өөрийн API багцаас шалгана.
+TradingView-ийн сонгосон графикийн ханш FTMO-Demo MT5-аас зөрж болно. Лавлах үнэ нь баталгаажсан M15 лааны хаалт. Pine Script-ийн эрх болон хөрвүүлэлтийг TradingView дээр шалгана.
