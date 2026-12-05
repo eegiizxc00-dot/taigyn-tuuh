@@ -1,0 +1,68 @@
+//@version=6
+indicator("XAU/USD A+ Telegram", overlay=true)
+if not (timeframe.isminutes and timeframe.multiplier == 15)
+    runtime.error("Use a 15-minute XAU/USD chart.")
+
+[fast, slow, h4Close] = request.security(syminfo.tickerid, "240",
+    [ta.ema(close, 20)[1], ta.ema(close, 50)[1], close[1]], lookahead=barmerge.lookahead_on)
+[h1Now, h1Start, h1Base] = request.security(syminfo.tickerid, "60",
+    [close[1], close[4], close[10]], lookahead=barmerge.lookahead_on)
+[t30, h30, l30, c30, a30, hi, lo, sh, sl] = request.security(syminfo.tickerid, "30",
+    [time_close[1], high[1], low[1], close[1], ta.atr(14)[1],
+     ta.highest(high, 12)[2], ta.lowest(low, 12)[2],
+     ta.highest(high, 4)[2], ta.lowest(low, 4)[2]], lookahead=barmerge.lookahead_on)
+
+var int stage = 0
+var int side = 0
+var int swept = 0
+var int retest = 0
+var float level = na
+var float extreme = na
+var float width = na
+
+if barstate.isconfirmed and ta.change(t30) != 0
+    if stage > 0 and t30 - swept > 8 * 30 * 60000
+        stage := 0
+    if stage == 0
+        int bias = h4Close > fast and fast > slow ? 1 : h4Close < fast and fast < slow ? -1 : 0
+        float leg = bias * (h1Start - h1Base)
+        float pull = leg > 0 ? bias * (h1Start - h1Now) / leg : na
+        float trialLevel = bias > 0 ? sh : sl
+        bool sweptRange = bias > 0 ? l30 < lo : h30 > hi
+        if bias != 0 and pull >= 0.15 and pull <= 0.80 and math.abs(pull - 0.50) >= 0.05 and
+           hi - lo >= a30 and hi - lo <= 6 * a30 and c30 > lo and c30 < hi and
+           sweptRange and bias * (c30 - trialLevel) < 0
+            stage := 1
+            side := bias
+            swept := t30
+            level := trialLevel
+            extreme := side > 0 ? l30 : h30
+            width := a30
+    else
+        float wick = side > 0 ? l30 : h30
+        if side * (wick - extreme) < 0
+            stage := 0
+        else if side * (c30 - level) > 0
+            if stage == 1
+                stage := 2
+            else if stage == 2 and math.abs(wick - level) <= 0.15 * width
+                stage := 3
+                retest := t30
+
+if barstate.isconfirmed and stage == 3 and time >= retest
+    float wick = side > 0 ? low : high
+    float edge = side > 0 ? high[1] : low[1]
+    if time_close - retest > 45 * 60000 or side * (wick - extreme) < 0
+        stage := 0
+    else if side * (close - edge) > 0 and side * (close - level) > 0 and side * (close - open) > 0
+        stage := 0
+        float rawStop = (extreme - side * 0.20 * width) / syminfo.mintick
+        float stop = (side > 0 ? math.floor(rawStop) : math.ceil(rawStop)) * syminfo.mintick
+        float target = close + 2 * (close - stop)
+        if side * (close - stop) > 0
+            string message = ('{"side":"' + (side > 0 ? 'BUY' : 'SELL') +
+                '","end":' + str.tostring(time_close) +
+                ',"entry":' + str.tostring(close, format.mintick) +
+                ',"sl":' + str.tostring(stop, format.mintick) +
+                ',"tp":' + str.tostring(target, format.mintick) + '}')
+            alert(message, alert.freq_once_per_bar_close)
