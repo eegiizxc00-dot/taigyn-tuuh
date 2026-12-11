@@ -77,6 +77,42 @@ html{scroll-padding-top:88px}body{background:var(--cream);font-family:'DM Sans',
 <header><div class="wrap nav"><a class="brand" href="#top"><span class="mark"><img class="brand-logo" src="/images/khukh-bekh-logo.svg" alt="" width="44" height="44"></span><span>Хөх бэх</span></a><button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mobileSiteNav" aria-label="Цэс нээх"><span aria-hidden="true">☰</span><span>Цэс</span></button><nav class="navlinks" id="mobileSiteNav" aria-label="Үндсэн цэс"><a href="#stories">Зохиолууд</a><a href="#readerQuiz">Уншигчийн тест</a><a href="/classics.html">Үнэгүй сонгодог</a><a href="/mongolian-history.html">Монголын түүх</a><a href="#about">Бидний тухай</a><a href="#contact">Холбоо барих</a></nav><div class="account-actions"><span class="signedin" id="signedInEmail" hidden></span><button id="navLogin" type="button">Нэвтрэх</button><button id="navRegister" type="button" class="primary">Бүртгэл үүсгэх</button><button id="navLogout" type="button" hidden>Гарах</button></div></div></header>
 <main id="top">
   <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Унших дуртай хүмүүст зориулав</div><h1>Үг бүрийн цаана ертөнц бий.</h1><p>Монгол хэлээрх сэтгэл хөдөлгөм роман, өгүүллэг, түүх, домгийн ертөнцөөр аялаарай.</p><div class="reading-benefit" aria-label="Худалдан авах нөхцөл"><div class="reading-benefit-head"><span class="reading-benefit-icon" aria-hidden="true">✧</span><div><strong>Бүртгэлгүйгээр ч уншаарай</strong><span>Өгүүллэгээ сонгоод, төлбөрөө баталгаажуулмагц <b>48 цаг</b> чөлөөтэй унших эрх нээгдэнэ.</span></div></div><div class="reading-benefit-note">Зочин эрх энэ хөтөч дээр хадгалагдана. Хөтчийн өгөгдлийг устгавал унших эрхээ алдаж болзошгүй.</div></div><div class="actions"><a class="btn" href="#stories">Зохиолууд үзэх&nbsp; ↗</a><a class="btn secondary" href="/classics.html">Үнэгүй сонгодог унших</a></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="featured-book featured-book-back"><span>Түүхийн сан</span><strong>Өнгөрсөн цагийн<br>дуу хоолой</strong><i>✦</i></div><div class="featured-book featured-book-front"><span>ХӨХ БЭХ</span><div class="book-symbol"><img class="brand-logo" src="/images/khukh-bekh-logo.svg" alt="" width="44" height="44"></div><strong>Үг бүрээс<br>эхлэх аялал</strong><small>Унших ертөнцдөө тавтай морил</small></div><div class="floating-note">✦ Өдөр бүр шинэ ертөнц</div></div></div></section>
+<style>
+/* Winter edition, Ulaanbaatar 2026–27 */
+.hero.winter27{background:radial-gradient(ellipse at 80% 35%,#325479 0,transparent 48%),linear-gradient(145deg,#061628,#112e4b 74%,#214261)!important}
+.winter27 .eyebrow{letter-spacing:1.3px;line-height:1.6;font-size:clamp(12px,1.3vw,16px);text-transform:none}
+.winter27 .hero-orbit{border-color:#f3c37970;box-shadow:0 0 75px #ffd68329,inset 0 0 48px #fbd58812}
+.ny27{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ny27 svg{position:absolute;top:0;width:100%;height:42px;left:0}
+.ny27:before,.ny27:after{position:absolute;content:"";inset:-300px -80px 0;background-image:radial-gradient(circle at 12% 14%,#fff 1px,transparent 2px),radial-gradient(circle at 68% 35%,#fff 1.4px,transparent 2.4px),radial-gradient(circle at 21% 83%,#fff 1px,transparent 1.8px),radial-gradient(circle at 91% 69%,#fff 0.8px,transparent 1.7px),radial-gradient(circle at 43% 54%,#fff 0.8px,transparent 1.6px);background-size:240px 280px;opacity:.46}
+.ny27:after{background-size:165px 180px;opacity:.24}
+@media(prefers-reduced-motion:no-preference){
+.ny27:before{animation:ny27Fall 12s linear infinite}
+.ny27:after{animation:ny27Drift 15s linear infinite}}
+@keyframes ny27Fall{to{transform:translateY(280px)}50%{transform:translate(26px,140px)}}
+@keyframes ny27Drift{to{transform:translateY(180px)}50%{transform:translate(-17px,90px)}}
+@media(max-width:760px){.ny27 svg{height:32px}.winter27 .eyebrow{letter-spacing:.6px}}
+</style>
+<script>
+(()=>{
+ const now=Date.now();
+ if(now<Date.parse('2026-12-01T00:00:00+08:00')||now>=Date.parse('2027-01-08T00:00:00+08:00'))return;
+ const hero=document.querySelector('section.hero');
+ if(!hero)return;
+ hero.classList.add('winter27');
+ hero.querySelector('.eyebrow').textContent='✦  Шинэ оны мэнд хүргэе!  ·  2027';
+ hero.querySelector('.floating-note').textContent='✦ Шинэ он, шинэ түүх';
+ hero.insertAdjacentHTML('afterbegin',`<div class="ny27" aria-hidden="true">
+ <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="42">
+ <defs>
+ <radialGradient id="ny27glow"><stop stop-color="#ffcd68" stop-opacity=".78"/><stop offset="1" stop-color="#ffb234" stop-opacity="0"/></radialGradient>
+ <pattern id="ny27lights" patternUnits="userSpaceOnUse" width="240" height="42">
+ <path d="M0 -2 Q120 42 240 -2" fill="none" stroke="#ad9062" stroke-opacity=".65"/>
+ ${[24,72,120,168,216].map((x,i)=>`<g transform="translate(${x} ${i===2?24:i===0||i===4?10:20})"><circle r="16" fill="url(#ny27glow)"/><path d="M0 -6V0" stroke="#bc995d"/><ellipse rx="2.8" ry="4" fill="${i%2?'#fff7d1':'#ffd37b'}"/></g>`).join('')}
+ </pattern></defs><rect width="100%" height="100%" fill="url(#ny27lights)"/></svg></div>`);
+})();
+</script>
+
   <section class="discovery-section" aria-label="Унших хэсгүүд"><div class="wrap discovery-grid"><a class="discovery-tile" href="#stories"><span class="discovery-icon">✧</span><span><strong>Өгүүллэгийн сан</strong><small>Төрөл бүрийн зохиолтой танилцах</small></span><span class="discovery-arrow">↗</span></a><a class="discovery-tile" href="/classics.html"><span class="discovery-icon">❦</span><span><strong>Үнэгүй сонгодог</strong><small>Сургамжит үлгэрүүдийг унших</small></span><span class="discovery-arrow">↗</span></a><a class="discovery-tile" href="/mongolian-history.html"><span class="discovery-icon">⌘</span><span><strong>Монголын түүх</strong><small>Өнгөрснөөс өнөөдөр хүртэл</small></span><span class="discovery-arrow">↗</span></a></div></section>
 <section class="section" id="readerQuiz"><div class="wrap"><div class="rq-panel"><div class="eyebrow">Уншигчийн тест · Үнэгүй</div><h2>Таны доторх уншигч</h2><p>12 асуултад хариулж, өөрт тохирох номын төрлийг олоорой.</p><div id="rqContent" aria-live="polite"></div><small class="rq-note">Энэ нь унших сонирхлын тест бөгөөд сэтгэл зүйн мэргэжлийн оношилгоо биш. Хариултыг серверт хадгалахгүй.</small></div></div></section>
   <section class="section" id="stories"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Унших булан</div><h2>Өөрийн дараагийн түүхээ олоорой</h2></div><p>Ангиллаа сонгоод, сонирхсон зохиолоо нээгээрэй.</p></div>
